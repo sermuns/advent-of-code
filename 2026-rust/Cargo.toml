@@ -1,6 +1,3 @@
 [workspace]
 resolver = "3"
-members = ["common", "day-01"]
-
-[workspace.dependencies]
-common = { path = "common" }
+members = ["day-01", "day-02"]
