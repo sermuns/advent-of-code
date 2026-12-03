@@ -69,7 +69,7 @@ fn count_num_squares(input: &str) -> usize {
 .....",
     1
 )]
-#[case::hard1(
+#[case(
     "#.###
 .##.#
 ##.##
@@ -110,7 +110,7 @@ fn count_num_squares(input: &str) -> usize {
 ..##.",
     2
 )]
-#[case::hard2(
+#[case(
     "#.#.#
 .....
 #.#.#
@@ -118,7 +118,7 @@ fn count_num_squares(input: &str) -> usize {
 #.#.#",
     5
 )]
-#[case::hard3(
+#[case(
     "#####
 #####
 #####
@@ -126,9 +126,36 @@ fn count_num_squares(input: &str) -> usize {
 #####",
     30
 )]
-#[case::sanity(
+#[case(
     "##
 ##", 1
+)]
+#[case(
+    ".#...
+....#
+.....
+#....
+...#.",
+    1
+)]
+#[case(
+    "..#..
+.....
+#...#
+.....
+..#..",
+    1
+)]
+#[case(
+    "....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+",
+    1
 )]
 fn inline_tests(#[case] input: &str, #[case] expected_num_squares: usize) {
     assert_eq!(count_num_squares(input), expected_num_squares);
