@@ -1,61 +1,50 @@
 use rstest::*;
 
 fn main() {
-    count_num_squares(
-        "#...#
-.....
-.....
-.....
-#...#",
-    );
+    let input = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/input")).unwrap();
+    dbg!(count_num_squares(&input));
 }
 
-fn find_square_right_x(x: usize, y: usize, map: &[&str]) -> Option<usize> {
-    // BUG: skip off-by-one?
-    for (offset_x, c) in map[y].chars().enumerate().skip(x + 1) {
-        if c == '#' {
-            return Some(offset_x);
-        }
-    }
-    None
-}
-fn find_square_below_y(x: usize, y: usize, map: &[&str]) -> Option<usize> {
-    // BUG: skip off-by-one?
-    for (offset_y, row) in map.iter().skip(y + 1).enumerate() {
-        let c = row.chars().nth(x).unwrap();
-        if c == '#' {
-            return Some(offset_y);
-        }
-    }
-    None
+fn is_tree(y: usize, x: usize, map: &[&str]) -> bool {
+    // FUCKING FUCKED UP
+    map.get(y)
+        .is_some_and(|row| row.chars().nth(x).is_some_and(|c| c == '#'))
 }
 
-fn count_num_squares(input: &str) -> u32 {
+fn find_num_squares_from_this_start(top_y: usize, left_x: usize, map: &[&str]) -> usize {
+    if !is_tree(top_y, left_x, map) {
+        return 0;
+    }
+
+    let mut num = 0;
+
+    for offset in 1..map.len() {
+        if [(0, offset), (offset, 0), (offset, offset)]
+            .into_iter()
+            .all(|(dy, dx)| is_tree(top_y + dy, left_x + dx, map))
+        {
+            // println!(
+            //     "square at tl=({},{}), br=({},{})",
+            //     top_y,
+            //     left_x,
+            //     top_y + offset,
+            //     left_x + offset
+            // );
+            num += 1;
+        }
+    }
+
+    num
+}
+
+fn count_num_squares(input: &str) -> usize {
     let map: Vec<_> = input.trim().lines().collect();
 
     let mut num_squares = 0;
 
-    for (y, row) in map.iter().enumerate() {
-        for (x, c) in row.chars().enumerate() {
-            print!("(x={x},y={y})");
-            if c != '#' {
-                println!(" not #");
-                continue;
-            }
-            if find_square_below_y(x, y, &map).is_none() {
-                println!(" no below");
-                continue;
-            }
-            let Some(right_square_x) = find_square_right_x(x, y, &map) else {
-                println!(" no right");
-                continue;
-            };
-            if find_square_below_y(right_square_x, y, &map).is_none() {
-                println!(" no below right");
-                continue;
-            }
-            println!(" SQUARE!");
-            num_squares += 1;
+    for y in 0..map.len() {
+        for x in 0..map[0].chars().count() {
+            num_squares += find_num_squares_from_this_start(y, x, &map);
         }
     }
 
@@ -148,6 +137,6 @@ fn count_num_squares(input: &str) -> u32 {
     "##
 ##", 1
 )]
-fn inline_tests(#[case] input: &str, #[case] expected_num_squares: u32) {
+fn inline_tests(#[case] input: &str, #[case] expected_num_squares: usize) {
     assert_eq!(count_num_squares(input), expected_num_squares);
 }
