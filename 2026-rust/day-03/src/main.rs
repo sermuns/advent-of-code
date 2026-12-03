@@ -23,13 +23,6 @@ fn find_num_squares_from_this_start(top_y: usize, left_x: usize, map: &[&str]) -
             .into_iter()
             .all(|(dy, dx)| is_tree(top_y + dy, left_x + dx, map))
         {
-            // println!(
-            //     "square at tl=({},{}), br=({},{})",
-            //     top_y,
-            //     left_x,
-            //     top_y + offset,
-            //     left_x + offset
-            // );
             num += 1;
         }
     }
