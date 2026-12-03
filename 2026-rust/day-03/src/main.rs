@@ -12,7 +12,7 @@ fn main() {
 
 fn find_square_right_x(x: usize, y: usize, map: &[&str]) -> Option<usize> {
     // BUG: skip off-by-one?
-    for (offset_x, c) in map[y].chars().enumerate().skip(x+1) {
+    for (offset_x, c) in map[y].chars().enumerate().skip(x + 1) {
         if c == '#' {
             return Some(offset_x);
         }
@@ -21,7 +21,7 @@ fn find_square_right_x(x: usize, y: usize, map: &[&str]) -> Option<usize> {
 }
 fn find_square_below_y(x: usize, y: usize, map: &[&str]) -> Option<usize> {
     // BUG: skip off-by-one?
-    for (offset_y, row) in map.iter().skip(y+1).enumerate() {
+    for (offset_y, row) in map.iter().skip(y + 1).enumerate() {
         let c = row.chars().nth(x).unwrap();
         if c == '#' {
             return Some(offset_y);
@@ -37,18 +37,24 @@ fn count_num_squares(input: &str) -> u32 {
 
     for (y, row) in map.iter().enumerate() {
         for (x, c) in row.chars().enumerate() {
+            print!("(x={x},y={y})");
             if c != '#' {
+                println!(" not #");
                 continue;
             }
             if find_square_below_y(x, y, &map).is_none() {
+                println!(" no below");
                 continue;
             }
             let Some(right_square_x) = find_square_right_x(x, y, &map) else {
+                println!(" no right");
                 continue;
             };
             if find_square_below_y(right_square_x, y, &map).is_none() {
+                println!(" no below right");
                 continue;
             }
+            println!(" SQUARE!");
             num_squares += 1;
         }
     }
@@ -81,7 +87,7 @@ fn count_num_squares(input: &str) -> u32 {
 .....",
     1
 )]
-#[case(
+#[case::hard1(
     "#.###
 .##.#
 ##.##
@@ -122,7 +128,7 @@ fn count_num_squares(input: &str) -> u32 {
 ..##.",
     2
 )]
-#[case(
+#[case::hard2(
     "#.#.#
 .....
 #.#.#
@@ -130,7 +136,7 @@ fn count_num_squares(input: &str) -> u32 {
 #.#.#",
     5
 )]
-#[case(
+#[case::hard3(
     "#####
 #####
 #####
